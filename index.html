@@ -140,7 +140,7 @@ body {
 .coming .icon { font-size:34px; opacity:.28; margin-bottom:12px; }
 .coming .lbl  { font-family:'Cinzel',serif; font-size:13px; letter-spacing:.1em; color:var(--inkl); opacity:.5; }
 .coming .sub  { font-size:12px; color:var(--pgd); font-style:italic; margin-top:5px; }
-.ftr { text-align:center; font-size:11px; color:var(--pgd); font-style:italic; letter-spacing:.05em; padding:13px; border-top:1px solid var(--bdr); margin-top:38px; }
+.ftr { text-align:center; font-size:14px; color:var(--verm); font-style:italic; letter-spacing:.05em; padding:16px; border-top:1px solid var(--bdr); margin-top:38px; }
 </style>
 </head>
 <body>
@@ -213,15 +213,15 @@ body {
         <div class="mf"><label class="mf-label">% change watchlist today</label>
           <input id="cl-wlpct" type="text" placeholder="e.g. 1%" /></div>
         <div class="mf"><label class="mf-label">Velo Return Buckets</label>
-          <select id="cl-velo"><option value="">—</option><option>More green</option><option>Green</option><option>Even</option><option>More red</option><option>Red</option><option>Neutral</option></select></div>
+          <select id="cl-velo"><option value="">—</option><option>Green</option><option>Greenish</option><option>Neutral</option><option>Reddish</option><option>Red</option></select></div>
         <div class="mf"><label class="mf-label">Orion Ticks and Volume</label>
-          <select id="cl-orntv"><option value="">—</option><option>Low</option><option>Higher</option><option>Lower</option><option>Little higher</option></select></div>
+          <select id="cl-orntv"><option value="">—</option><option>Low</option><option>Lower</option><option>Higher</option><option>High</option></select></div>
         <div class="mf"><label class="mf-label">Orion chart patterns</label>
           <input id="cl-ornp" type="text" placeholder="e.g. choppy up, unclear…" /></div>
         <div class="mf"><label class="mf-label">Direction leans to</label>
           <select id="cl-dir"><option value="">—</option><option>Long</option><option>Short</option><option>Unclear</option></select></div>
         <div class="mf"><label class="mf-label">Conditions lean to</label>
-          <select id="cl-cond"><option value="">—</option><option>MR</option><option>Trend</option><option>Unclear</option></select></div>
+          <select id="cl-cond"><option value="">—</option><option>Mean Reversion</option><option>Momentum</option><option>Unclear</option></select></div>
       </div>
     </div>
   </div>
@@ -338,7 +338,7 @@ body {
 
 </main>
 
-<div class="ftr">The Garuda is not built. It is uncovered. Practice removes what obscures — clarity is the nature already present.</div>
+<div class="ftr">The Winged Vajra is not built. It is uncovered. Practice removes what obscures — clarity is the nature already present.</div>
 
 <script>
 const now = new Date();
@@ -364,14 +364,28 @@ function cfgToggle(id) {
 document.getElementById('cfg-cl-tg').addEventListener('click',()=>cfgToggle('cl'));
 document.getElementById('cfg-drc-tg').addEventListener('click',()=>cfgToggle('drc'));
 
-['cl','drc'].forEach(k => {
-  const v = localStorage.getItem('gt_url_'+k);
-  if(v) document.getElementById(k+'-url').value = v;
-});
+initCfgPanels();
 
 function saveCfg(k) {
-  localStorage.setItem('gt_url_'+k, document.getElementById(k+'-url').value.trim());
+  const val = document.getElementById(k+'-url').value.trim();
+  if (!val) return;
+  localStorage.setItem('gt_url_'+k, val);
+  // Hide the config panel permanently after saving
+  const wrap = document.getElementById('cfg-'+k+'-tg').closest('.cfg-w');
+  wrap.style.display = 'none';
   showMsg(k,'Connection saved.','ok');
+}
+
+function initCfgPanels() {
+  ['cl','drc'].forEach(k => {
+    const v = localStorage.getItem('gt_url_'+k);
+    if (v) {
+      document.getElementById(k+'-url').value = v;
+      // Hide panel if URL already saved
+      const wrap = document.getElementById('cfg-'+k+'-tg').closest('.cfg-w');
+      wrap.style.display = 'none';
+    }
+  });
 }
 
 function tog(el, scope) {
